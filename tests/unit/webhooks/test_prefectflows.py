@@ -46,12 +46,40 @@ class TestIncomingBasics:
 
         assert alert.severity == 'major'
 
+    def test_missing_state_defaults_to_major(self, webhook: PrefectFlowWebhook) -> None:
+        """A message without a ``state`` field still raises an alert at ``major``.
+
+        If the default value breaks the lookup, ``incoming`` raises and no alert is created.
+        """
+        body = {'message': 'resource=r1&event=e1'}
+        alert = webhook.incoming(query_string={}, payload=body)
+
+        assert alert.severity == 'major'
+
 
 class TestStateMapping:
     """Each documented state maps to a specific severity."""
 
     @pytest.mark.parametrize('state,expected', list(STATE_MAPPING.items()))
     def test_state_mapping(self, webhook, state, expected):
+        body = {'message': f'state={state}&resource=r&event=e'}
+        alert = webhook.incoming(query_string={}, payload=body)
+        assert alert.severity == expected
+
+    @pytest.mark.parametrize('state,expected', [
+        ('Failed', 'critical'),
+        ('Crashed', 'critical'),
+        ('Completed', 'ok'),
+        ('Cancelled', 'warning'),
+    ])
+    def test_capitalized_state_maps_like_lowercase(
+        self, webhook: PrefectFlowWebhook, state: str, expected: str
+    ) -> None:
+        """Prefect sends the state name capitalized, and it must map like the lowercase key.
+
+        Without that, a failed run raises at ``major`` and a completed run
+        raises a false ``major`` alert.
+        """
         body = {'message': f'state={state}&resource=r&event=e'}
         alert = webhook.incoming(query_string={}, payload=body)
         assert alert.severity == expected

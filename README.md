@@ -154,9 +154,13 @@ to surface failed and crashed deployments in Alerta.
 - **Entry point**: `prefectflows`
 - **Route**: `POST /api/webhooks/prefectflows`
 - **Expected payload**: `{"message": "state=…&resource=…&event=…&…"}`
-  — a URL-encoded string in a JSON envelope. Prefect's automation
-  template produces this shape out of the box.
-- **State → severity**:
+  — a URL-encoded string in a JSON envelope. The sender must URL-encode
+  each value. For example, use Prefect's `| urlencode` filter. The
+  webhook parses the message as a query string. An unencoded `&` ends
+  the value, and an unencoded `+` becomes a space.
+- **State → severity**: the `state` value is matched without regard to
+  case. Prefect's `flow_run.state.name` is capitalized, for example
+  `Failed`.
 
   | Prefect state | Alert severity |
   |---------------|----------------|
