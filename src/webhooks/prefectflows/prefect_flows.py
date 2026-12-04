@@ -1,8 +1,6 @@
 from urllib import parse
 from alerta.models.alert import Alert
 from alerta.webhooks import WebhookBase
-#deployment={{deployment.name}}&flow={{ flow.name }}flow_run={{ flow_run.name }}&state={{ flow_run.state.name }}&text={{flow_run.state.message}}&flow_run_url={{ flow_run|ui_url }}
-# "deployment=hardwareswap&flow=reddit-new-submissionsflow_run=amaranth-hoatzin&state=Completed&text=All states completed.&flow_run_url=https://app.prefect.cloud
 
 
 def _csv_list(value):
@@ -43,7 +41,10 @@ class PrefectFlowWebhook(WebhookBase):
 
         # Default parameters
         environment = data.get('environment', 'Production')
-        severity = STATE_MAPPING.get(data.get('state', 'Unknown'), 'major')
+        # Prefect sends the state capitalized (`Failed`); STATE_MAPPING
+        # keys are lowercase.
+        state = data.get('state', 'Unknown').lower()
+        severity = STATE_MAPPING.get(state, 'major')
 
         return Alert(
             resource=data.get('resource', None),
