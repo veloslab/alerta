@@ -1,4 +1,4 @@
-FROM alerta/alerta-web:9.1.0
+FROM alerta/alerta-web:9.2.0
 USER root
 COPY src/ /src
 RUN /venv/bin/pip install /src/plugins/slackthread/

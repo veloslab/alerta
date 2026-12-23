@@ -7,7 +7,7 @@ design; extend in place as the code grows.
 
 A custom Alerta build for the veloslab stack. The `src/` tree holds
 pip-installable plugin and webhook packages that extend `alerta-server`;
-the `Dockerfile` layers them onto `alerta/alerta-web:9.1.0`.
+the `Dockerfile` layers them onto `alerta/alerta-web:9.2.0`.
 
 ## Layout
 
