@@ -2,7 +2,7 @@
 
 Custom Alerta build for the veloslab stack. Layers four pip-installed
 packages (two plugins, two webhooks) onto the upstream
-`alerta/alerta-web:9.2.0` image.
+`alerta/alerta-web:9.3.0` image.
 
 For Claude Code guidelines and repo conventions see `CLAUDE.md`.
 For the test framework see `tests/README.md`.
