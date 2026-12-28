@@ -1,4 +1,4 @@
-alerta-server==9.3.0
+alerta-server==9.4.0
 alerta==8.6.0
 slack_sdk==3.41.0
 jinja2==3.1.6
